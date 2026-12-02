@@ -41,68 +41,48 @@ Corresponding author: victor.zavala@wisc.edu
 }
 ```
 
-## Layout
+## Contents
 
-The repository holds the Jupyter notebooks only (no data files). Each notebook is a **documented version** of the original analysis code:
+The repository holds the Jupyter notebooks that produce the data figures of the paper and the simulation results (CSV) they read. Each notebook is the final, documented version of the analysis code:
 
-- Markdown cells give the governing equations (in the paper's notation) right before the code that implements them, explain what each result or figure shows and where it appears in the paper, and flag known paper–code differences as **Note (review)**.
-- Code variables are renamed to the paper's notation (see the symbol table below). Strings, dictionary keys and CSV column names are unchanged, so the notebooks read the CSV files that the simulation notebooks write.
-- Saved cell outputs (tables and figures) are those of the original runs, so results can be read without re-running.
+- Markdown cells give the governing equations (in the paper's notation) right before the code that implements them and explain what each result or figure shows and where it appears in the paper.
+- Code variables follow the paper's notation (see the symbol table below).
+- Saved cell outputs (tables and figures) are kept, so results can be read without re-running.
 
-| Folder | Paper results |
-|---|---|
-| `Single Unit Salton Sea exploration space/` | Single-pass NF on Salton Sea brine: viability tiers table, LCoLi ranges, CP_Na heatmap figure, yield/purity histograms figure, random-forest feature importance (SI) |
-| `Single Unit general brine exploration/` | Single-pass NF with brine composition sampled: tiers table, Mg/Ca purity heatmaps figure, 75th-percentile thresholds |
-| `Retentate Recycle Mass Balance/` | Retentate-to-brine concentration ratios with full recycle (SI figure) and the R_Li ≥ −20% bound |
-| `Multi Unit Const R/` | Multistage cascade, constant rejection: LCoLi statistics, trade-off figure, Youden table and figure, SI low-separability table |
-| `Multi Unit Drift R/` | Multistage cascade with stage-wise rejection drift: Youden targets (R¹_Li, R^last_Li, R¹_Ca, R^last_Ca, SF^global_Li/Ca), Youden figure, Li concentration-factor figure (SI) |
+| Figure | Notebook | Data read | Run |
+|---|---|---|---|
+| 5 | `Single Unit Salton Sea exploration space/20260625_Pitzer_heatmaps_renamed_documented.ipynb` | `full_membrane_design_space_all_outputs_pyEQL.csv` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Single%20Unit%20Salton%20Sea%20exploration%20space/20260625_Pitzer_heatmaps_renamed_documented.ipynb) |
+| 6 | `Single Unit Salton Sea exploration space/20260625_Pitzer_BasicStat_documented.ipynb` | `full_membrane_design_space_all_outputs_pyEQL.csv` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Single%20Unit%20Salton%20Sea%20exploration%20space/20260625_Pitzer_BasicStat_documented.ipynb) |
+| 7 | `Single Unit general brine exploration/20260723_Pitzer_2Dheatmap2_documented.ipynb` | `full_membrane_design_space_all_outputs_pyEQL_feedbrine.csv` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Single%20Unit%20general%20brine%20exploration/20260723_Pitzer_2Dheatmap2_documented.ipynb) |
+| 8 | `Multi Unit Const R/20261012_Tradeoff_MultiUnit_general_10k_Pitzer_documented.ipynb` | `general_lhs_results_pitzer.csv` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Multi%20Unit%20Const%20R/20261012_Tradeoff_MultiUnit_general_10k_Pitzer_documented.ipynb) |
+| 9 | `Multi Unit Const R/20261012_economic_transition_histograms_Pitzer_documented.ipynb` | `general_lhs_results_pitzer.csv`, `general_lhs_stage_results_pitzer.csv` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Multi%20Unit%20Const%20R/20261012_economic_transition_histograms_Pitzer_documented.ipynb) |
+| 10 | `Multi Unit Drift R/20261014_economic_transition_histograms_stageR_pitzer_documented.ipynb` | `general_lhs_results_stageR_pitzer.csv`, `general_lhs_stage_results_stageR_pitzer.csv` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Multi%20Unit%20Drift%20R/20261014_economic_transition_histograms_stageR_pitzer_documented.ipynb) |
+| S1 | `Single Unit Salton Sea exploration space/20260625_RF_pyEQL_Pitzer_documented.ipynb` | `full_membrane_design_space_all_outputs_pyEQL.csv` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Single%20Unit%20Salton%20Sea%20exploration%20space/20260625_RF_pyEQL_Pitzer_documented.ipynb) |
+| S2 | `Retentate Recycle Mass Balance/20261012_Recycle_LHS_LiMgCaRejections_Y_7_documented.ipynb` | none (generates its own seeded samples; runs in minutes) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Retentate%20Recycle%20Mass%20Balance/20261012_Recycle_LHS_LiMgCaRejections_Y_7_documented.ipynb) |
+| S3 | `Multi Unit Drift R/20261016_Li_conc_ratio_stageR_pitzer_documented.ipynb` | `general_lhs_results_stageR_pitzer.csv`, `general_lhs_stage_results_stageR_pitzer.csv` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Multi%20Unit%20Drift%20R/20261016_Li_conc_ratio_stageR_pitzer_documented.ipynb) |
 
-## Run in Google Colab
+Figures 1–4 are schematics drawn separately. The CSV files are the saved Latin hypercube results (10,000 samples per study) computed with the Pitzer model; regenerating them takes hours and is not needed to reproduce the figures.
 
-Every documented notebook opens in Google Colab from the badge at its top or from the table below. Its first code cell (skipped when run locally) clones this repository, installs `pyEQL` and `pyDOE3`, and changes into the notebook's folder. The data files are not in the repository: run the folder's LHS simulation notebook first (it writes the CSV files), then the analysis and plotting notebooks in the same Colab session. The simulations take hours and may exceed a free Colab session; the analysis notebooks then run in minutes.
+## Running the notebooks
 
-| Folder | Notebook | Colab |
-|---|---|---|
-| `Multi Unit Const R` | `20261011_LHS_NFCascade_general_10k_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Multi%20Unit%20Const%20R/20261011_LHS_NFCascade_general_10k_documented.ipynb) |
-| `Multi Unit Const R` | `20261011_RF_LCOL_benchmark_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Multi%20Unit%20Const%20R/20261011_RF_LCOL_benchmark_documented.ipynb) |
-| `Multi Unit Const R` | `20261011_Tradeoff_MultiUnit_general_10k_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Multi%20Unit%20Const%20R/20261011_Tradeoff_MultiUnit_general_10k_documented.ipynb) |
-| `Multi Unit Const R` | `20261011_economic_transition_histograms_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Multi%20Unit%20Const%20R/20261011_economic_transition_histograms_documented.ipynb) |
-| `Multi Unit Const R` | `20261012_LHS_NFCascade_general_10k_Pitzer_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Multi%20Unit%20Const%20R/20261012_LHS_NFCascade_general_10k_Pitzer_documented.ipynb) |
-| `Multi Unit Const R` | `20261012_Tradeoff_MultiUnit_general_10k_Pitzer_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Multi%20Unit%20Const%20R/20261012_Tradeoff_MultiUnit_general_10k_Pitzer_documented.ipynb) |
-| `Multi Unit Const R` | `20261012_economic_transition_histograms_Pitzer_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Multi%20Unit%20Const%20R/20261012_economic_transition_histograms_Pitzer_documented.ipynb) |
-| `Multi Unit Drift R` | `20261007_LHS_NFCascade_general_stageR_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Multi%20Unit%20Drift%20R/20261007_LHS_NFCascade_general_stageR_documented.ipynb) |
-| `Multi Unit Drift R` | `20261008_economic_transition_histograms_stageR_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Multi%20Unit%20Drift%20R/20261008_economic_transition_histograms_stageR_documented.ipynb) |
-| `Multi Unit Drift R` | `20261013_LHS_NFCascade_general_stageR_PitzerRecost_okOnly_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Multi%20Unit%20Drift%20R/20261013_LHS_NFCascade_general_stageR_PitzerRecost_okOnly_documented.ipynb) |
-| `Multi Unit Drift R` | `20261013_Tradeoff_MultiUnit_general_stageR_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Multi%20Unit%20Drift%20R/20261013_Tradeoff_MultiUnit_general_stageR_documented.ipynb) |
-| `Multi Unit Drift R` | `20261014_Tradeoff_MultiUnit_general_stageR_pitzer_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Multi%20Unit%20Drift%20R/20261014_Tradeoff_MultiUnit_general_stageR_pitzer_documented.ipynb) |
-| `Multi Unit Drift R` | `20261014_economic_transition_histograms_stageR_pitzer_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Multi%20Unit%20Drift%20R/20261014_economic_transition_histograms_stageR_pitzer_documented.ipynb) |
-| `Multi Unit Drift R` | `20261016_Li_conc_ratio_stageR_pitzer_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Multi%20Unit%20Drift%20R/20261016_Li_conc_ratio_stageR_pitzer_documented.ipynb) |
-| `Retentate Recycle Mass Balance` | `20261012_Recycle_LHS_LiMgCaRejections_Y_7_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Retentate%20Recycle%20Mass%20Balance/20261012_Recycle_LHS_LiMgCaRejections_Y_7_documented.ipynb) |
-| `Single Unit Salton Sea exploration space` | `20260624_LHS_pyEQL_Pitzer_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Single%20Unit%20Salton%20Sea%20exploration%20space/20260624_LHS_pyEQL_Pitzer_documented.ipynb) |
-| `Single Unit Salton Sea exploration space` | `20260624_LHS_py_IdealOsmP_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Single%20Unit%20Salton%20Sea%20exploration%20space/20260624_LHS_py_IdealOsmP_documented.ipynb) |
-| `Single Unit Salton Sea exploration space` | `20260625_Pitzer_BasicStat_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Single%20Unit%20Salton%20Sea%20exploration%20space/20260625_Pitzer_BasicStat_documented.ipynb) |
-| `Single Unit Salton Sea exploration space` | `20260625_Pitzer_heatmaps_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Single%20Unit%20Salton%20Sea%20exploration%20space/20260625_Pitzer_heatmaps_documented.ipynb) |
-| `Single Unit Salton Sea exploration space` | `20260625_Pitzer_heatmaps_renamed_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Single%20Unit%20Salton%20Sea%20exploration%20space/20260625_Pitzer_heatmaps_renamed_documented.ipynb) |
-| `Single Unit Salton Sea exploration space` | `20260625_Pitzer_tradeoff_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Single%20Unit%20Salton%20Sea%20exploration%20space/20260625_Pitzer_tradeoff_documented.ipynb) |
-| `Single Unit Salton Sea exploration space` | `20260625_RF_pyEQL_Pitzer_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Single%20Unit%20Salton%20Sea%20exploration%20space/20260625_RF_pyEQL_Pitzer_documented.ipynb) |
-| `Single Unit general brine exploration` | `20260723_LHS_pyEQL_Pitzer_feedbrine_conditionalY_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Single%20Unit%20general%20brine%20exploration/20260723_LHS_pyEQL_Pitzer_feedbrine_conditionalY_documented.ipynb) |
-| `Single Unit general brine exploration` | `20260723_Pitzer_2Dheatmap2_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Single%20Unit%20general%20brine%20exploration/20260723_Pitzer_2Dheatmap2_documented.ipynb) |
-| `Single Unit general brine exploration` | `20260723_Pitzer_2Dheatmap_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Single%20Unit%20general%20brine%20exploration/20260723_Pitzer_2Dheatmap_documented.ipynb) |
-| `Single Unit general brine exploration` | `20260723_Pitzer_BasicStat_brine_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Single%20Unit%20general%20brine%20exploration/20260723_Pitzer_BasicStat_brine_documented.ipynb) |
-| `Single Unit general brine exploration` | `20260723_Pitzer_tradeoff_brine_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Single%20Unit%20general%20brine%20exploration/20260723_Pitzer_tradeoff_brine_documented.ipynb) |
-| `Single Unit general brine exploration` | `20260723_RF_pyEQL_Pitzer_feedbrine_documented.ipynb` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Single%20Unit%20general%20brine%20exploration/20260723_RF_pyEQL_Pitzer_feedbrine_documented.ipynb) |
+**Google Colab:** click a badge above (or at the top of a notebook). The first code cell clones this repository, installs `pyEQL` and `pyDOE3`, and changes into the notebook's folder; then run all cells. The repository is about 0.25 GB, so the clone takes a minute.
 
-## Run order
-
-Within each folder: (1) the LHS simulation notebook (`*_LHS_*`; the multistage folders first run the van't Hoff screening, then the `*_Pitzer*` re-costing), which writes the CSV files; (2) the analysis and plotting notebooks, which read them. The title cell of each documented notebook lists its inputs, outputs and position in this order. The full simulations take hours (Pitzer osmotic pressures are computed with pyEQL); the analysis notebooks then run in minutes.
+**Locally:**
+```bash
+git clone https://github.com/zavalab/MembraneLithium.git
+cd MembraneLithium
+pip install -r requirements.txt
+jupyter lab
+```
+The Colab setup cell is skipped when run locally. Run each notebook from its own folder (Jupyter does this by default).
 
 ## Reproducibility
 
-The multistage and recycle notebooks seed their Latin hypercube samples (`seed=...`), so re-running them reproduces the paper's results. The three single-pass sampling notebooks (`20260624_LHS_pyEQL_Pitzer`, `20260624_LHS_py_IdealOsmP`, `20260723_LHS_pyEQL_Pitzer_feedbrine_conditionalY`) call `lhs(...)` without a seed, so a re-run draws different samples and gives statistically similar but not identical counts. Pass `random_state=<int>` to `lhs` to make them reproducible.
+The notebooks read the saved simulation results, so re-running them reproduces the paper's figures exactly. The recycle notebook (Figure S2) seeds its own Latin hypercube samples (`seed=42`).
 
 ## Environment
 
-Python 3.9+ with `numpy`, `pandas`, `scipy`, `matplotlib`, `seaborn`, `scikit-learn`, `pyDOE`/`pyDOE3` and `pyEQL` (1.1.6 was used to verify the documented notebooks). The notebooks were saved with a kernel named `conda-base-py`; select any Python 3 kernel with these packages.
+Python 3.10+ with the packages in `requirements.txt` (`numpy`, `pandas`, `scipy`, `matplotlib`, `seaborn`, `scikit-learn`, `pyDOE3`, `pyEQL`). Any Python 3 kernel with these packages works.
 
 ## Symbols: code ↔ paper
 

@@ -1,0 +1,10 @@
+# versions used to verify the notebooks (Python 3.9); newer versions should also work
+numpy>=1.26
+pandas>=2.0
+scipy>=1.13
+matplotlib>=3.9
+seaborn>=0.13
+scikit-learn>=1.6
+pyDOE3>=1.6
+pyEQL>=1.1.6
+jupyterlab
