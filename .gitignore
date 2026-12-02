@@ -12,3 +12,7 @@
 !Multi Unit Drift R/general_lhs_results_stageR_pitzer.csv
 !Multi Unit Drift R/general_lhs_stage_results_stageR_pitzer.csv
 .ipynb_checkpoints/
+!style/
+!style/uwstyle.py
+!style/fonts/
+!style/fonts/*
