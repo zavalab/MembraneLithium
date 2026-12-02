@@ -4,19 +4,11 @@
 !.gitignore
 !README.md
 !requirements.txt
-!Single Unit Salton Sea exploration space/20260625_Pitzer_heatmaps_renamed_documented.ipynb
-!Single Unit Salton Sea exploration space/20260625_Pitzer_BasicStat_documented.ipynb
-!Single Unit Salton Sea exploration space/20260625_RF_pyEQL_Pitzer_documented.ipynb
+!*/Fig*.ipynb
 !Single Unit Salton Sea exploration space/full_membrane_design_space_all_outputs_pyEQL.csv
-!Single Unit general brine exploration/20260723_Pitzer_2Dheatmap2_documented.ipynb
 !Single Unit general brine exploration/full_membrane_design_space_all_outputs_pyEQL_feedbrine.csv
-!Retentate Recycle Mass Balance/20261012_Recycle_LHS_LiMgCaRejections_Y_7_documented.ipynb
-!Multi Unit Const R/20261012_Tradeoff_MultiUnit_general_10k_Pitzer_documented.ipynb
-!Multi Unit Const R/20261012_economic_transition_histograms_Pitzer_documented.ipynb
 !Multi Unit Const R/general_lhs_results_pitzer.csv
 !Multi Unit Const R/general_lhs_stage_results_pitzer.csv
-!Multi Unit Drift R/20261014_economic_transition_histograms_stageR_pitzer_documented.ipynb
-!Multi Unit Drift R/20261016_Li_conc_ratio_stageR_pitzer_documented.ipynb
 !Multi Unit Drift R/general_lhs_results_stageR_pitzer.csv
 !Multi Unit Drift R/general_lhs_stage_results_stageR_pitzer.csv
 .ipynb_checkpoints/
