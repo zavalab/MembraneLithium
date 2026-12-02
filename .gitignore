@@ -1,0 +1,7 @@
+# Only the documented Jupyter notebooks and the README are tracked
+*
+!*/
+!*_documented.ipynb
+!README.md
+!.gitignore
+.ipynb_checkpoints/
