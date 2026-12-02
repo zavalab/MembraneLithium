@@ -43,7 +43,7 @@ Corresponding author: victor.zavala@wisc.edu
 
 ## Contents
 
-The repository holds the Jupyter notebooks that produce the data figures of the paper and the simulation results (CSV) they read. **Each notebook is named after the figure it produces** (`Fig05_…` makes Figure 5, `FigS1_…` makes Figure S1 of the Supporting Information), and its first cell states the figure. Each notebook is the final, documented version of the analysis code:
+The repository holds the Jupyter notebooks that produce the data figures of the paper and the simulation results (CSV) they read. **Each notebook is named after the figure it produces** (`Fig04_…` makes Figure 4, `FigS1_…` makes Figure S1 of the Supporting Information), and its first cell states the figure. Each notebook is the final, documented version of the analysis code:
 
 - Markdown cells give the governing equations (in the paper's notation) right before the code that implements them and explain what each result or figure shows and where it appears in the paper.
 - Code variables follow the paper's notation (see the symbol table below).
@@ -51,6 +51,7 @@ The repository holds the Jupyter notebooks that produce the data figures of the 
 
 | Figure | Shows | Notebook | Data read | Run |
 |---|---|---|---|---|
+| **4** | ROC analysis illustrated with calcium rejection (cascade, constant rejection) | `Multi Unit Const R/`<br>`Fig04_roc_illustration.ipynb` | `general_lhs_results_pitzer.csv` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Multi%20Unit%20Const%20R/Fig04_roc_illustration.ipynb) |
 | **5** | CP_Na heatmaps (single pass, Salton Sea) | `Single Unit Salton Sea exploration space/`<br>`Fig05_CP_Na_heatmaps.ipynb` | `full_membrane_design_space_all_outputs_pyEQL.csv` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Single%20Unit%20Salton%20Sea%20exploration%20space/Fig05_CP_Na_heatmaps.ipynb) |
 | **6** | Yield and purity histograms (single pass, Salton Sea) | `Single Unit Salton Sea exploration space/`<br>`Fig06_yield_purity_histograms.ipynb` | `full_membrane_design_space_all_outputs_pyEQL.csv` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Single%20Unit%20Salton%20Sea%20exploration%20space/Fig06_yield_purity_histograms.ipynb) |
 | **7** | Purity vs. brine hardness (single pass, sampled brines) | `Single Unit general brine exploration/`<br>`Fig07_brine_hardness_purity_heatmaps.ipynb` | `full_membrane_design_space_all_outputs_pyEQL_feedbrine.csv` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Single%20Unit%20general%20brine%20exploration/Fig07_brine_hardness_purity_heatmaps.ipynb) |
@@ -61,11 +62,13 @@ The repository holds the Jupyter notebooks that produce the data figures of the 
 | **S2** | Retentate-recycle mass balance | `Retentate Recycle Mass Balance/`<br>`FigS2_retentate_recycle_mass_balance.ipynb` | none (generates its own seeded samples) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Retentate%20Recycle%20Mass%20Balance/FigS2_retentate_recycle_mass_balance.ipynb) |
 | **S3** | Li concentration factor along the cascade | `Multi Unit Drift R/`<br>`FigS3_Li_concentration_factor.ipynb` | `general_lhs_results_stageR_pitzer.csv`<br>`general_lhs_stage_results_stageR_pitzer.csv` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zavalab/MembraneLithium/blob/main/Multi%20Unit%20Drift%20R/FigS3_Li_concentration_factor.ipynb) |
 
-Figures 1–4 are schematics drawn separately. The CSV files are the saved Latin hypercube results (10,000 samples per study) computed with the Pitzer model; regenerating them takes hours and is not needed to reproduce the figures.
+Figures 1–3 are schematics drawn separately; the diagrams in the notebooks are taken from them. The CSV files are the saved Latin hypercube results (10,000 samples per study) computed with the Pitzer model; regenerating them takes hours and is not needed to reproduce the figures.
 
 ## Running the notebooks
 
 **Google Colab:** click a badge above (or at the top of a notebook). The first code cell clones this repository, installs `pyEQL` and `pyDOE3`, and changes into the notebook's folder; then run all cells. The repository is about 0.25 GB, so the clone takes a minute.
+
+**Figure style:** `style/uwstyle.py` (imported in each notebook) sets the colors (grayscale and Wisconsin red), the Fira Sans font (in `style/fonts/`, SIL Open Font License) and the printed text sizes, so the notebooks write the same image files as in the paper.
 
 **Locally:**
 ```bash
